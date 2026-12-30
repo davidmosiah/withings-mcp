@@ -6,12 +6,12 @@
     "url": "https://github.com/davidmosiah/withings-mcp",
     "source": "github"
   },
-  "version": "0.6.0",
+  "version": "0.7.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "withings-mcp-unofficial",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "transport": {
         "type": "stdio"
       },
@@ -42,6 +42,20 @@
           "description": "Optional local path for OAuth tokens. Defaults to ~/.withings-mcp/tokens.json.",
           "isRequired": false,
           "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "WITHINGS_TOKEN_ENCRYPTION_KEY",
+          "description": "Optional secret for local token encryption. Supply 32 bytes as unpadded base64url through the environment. Leave unset for existing plaintext files.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "WITHINGS_HTTP_TIMEOUT_MS",
+          "description": "Total HTTP deadline in milliseconds per operation, including retries and response body reads. Defaults to 10000.",
+          "isRequired": false,
+          "format": "number",
           "isSecret": false
         },
         {

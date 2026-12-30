@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "node:crypto";
 import { URL, URLSearchParams } from "node:url";
-import { DEFAULT_LIMIT, MAX_WITHINGS_LIMIT, WITHINGS_API_BASE_URL, WITHINGS_AUTH_URL, WITHINGS_SIGNATURE_PATH, WITHINGS_TOKEN_PATH } from "../constants.js";
+import { DEFAULT_LIMIT, MAX_WITHINGS_LIMIT, SERVER_NAME, SERVER_VERSION, WITHINGS_API_BASE_URL, WITHINGS_AUTH_URL, WITHINGS_SIGNATURE_PATH, WITHINGS_TOKEN_PATH } from "../constants.js";
 import type { WithingsConfig, WithingsTokenSet } from "../types.js";
 import { disabledCacheStatus, type CacheStatus } from "./cache.js";
 import { fetchWithCache, getCacheStats } from "./http-cache.js";
@@ -286,7 +286,7 @@ export class WithingsClient {
       "Content-Type": "application/x-www-form-urlencoded",
       Accept: "application/json",
       "Accept-Language": "en_US",
-      "User-Agent": "withings-mcp-server/0.1.0"
+      "User-Agent": `${SERVER_NAME}/${SERVER_VERSION}`
     };
   }
 
@@ -295,7 +295,7 @@ export class WithingsClient {
       "Content-Type": "application/x-www-form-urlencoded",
       Accept: "application/json",
       "Accept-Language": "en_US",
-      "User-Agent": "withings-mcp-server/0.1.0"
+      "User-Agent": `${SERVER_NAME}/${SERVER_VERSION}`
     };
   }
 

@@ -1,3 +1,20 @@
+## 0.7.0 - 2026-12-30
+
+### Changes
+
+- Resume lists with `next_cursor` even if a local limit splits a Withings page. Short pages and nonuniform offsets no longer skip records. Invalid or stalled continuations return an error (#15).
+- Bound each HTTP operation, including retries and body reads, to 10 seconds by default. Set `WITHINGS_HTTP_TIMEOUT_MS` to adjust the budget. Retry logs use status codes and known network error codes (#17).
+- Optionally encrypt local OAuth token files with `WITHINGS_TOKEN_ENCRYPTION_KEY` (#21). The privacy audit and manifest identify the key as a secret.
+- Open the complete OAuth URL on Windows, including query parameters after the first ampersand (#34).
+
+Thanks to @benjamin-di for #15, #17 and #21 and to @OpenDeernet for #34.
+
+### Upgrading
+
+- Pin `withings-mcp-unofficial@0.7.0` in your client and restart it. Run `npx -y withings-mcp-unofficial@0.7.0 --version` to check the package. From 0.5.x or earlier, first follow the [token-lock migration guide](docs/migration-0.6.0.md).
+- When `has_more` is true, pass `next_cursor` as `cursor` with the same filters and page size. `next_page` only appears when it represents the exact next offset.
+- Encryption is opt-in. Leave the key unset to keep using existing plaintext files. To enable it, stop clients sharing the file, supply the same secret to every client and reauthorize once with the key set. See [token encryption](README.md#token-encryption-at-rest). Before rolling back to a version without encryption support, stop all clients and reauthorize with encryption disabled. Never restore stale tokens after rotation.
+
 ## 0.6.0 - 2026-11-05
 
 ### Security

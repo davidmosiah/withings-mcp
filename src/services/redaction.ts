@@ -1,9 +1,10 @@
-const SENSITIVE_KEY_PATTERN = /^(access[_-]?token|refresh[_-]?token|id[_-]?token|client[_-]?secret|authorization|password|api[_-]?key)$/i;
+const SENSITIVE_KEY_PATTERN = /^(access[_-]?token|refresh[_-]?token|id[_-]?token|client[_-]?secret|(?:withings[_-])?token[_-]?encryption[_-]?key|authorization|password|api[_-]?key)$/i;
 
 const SECRET_VALUE_PATTERNS: RegExp[] = [
   /Bearer\s+[A-Za-z0-9._~+/=-]+/gi,
   /(access_token["'=:\s]+)[A-Za-z0-9._~+/=-]+/gi,
   /(refresh_token["'=:\s]+)[A-Za-z0-9._~+/=-]+/gi,
+  /((?:withings[_-])?token[_-]?encryption[_-]?key["'=:\s]+)[A-Za-z0-9._~+/=-]+/gi,
   /(client_secret["'=:\s]+)[A-Za-z0-9._~+/=-]+/gi
 ];
 
@@ -12,6 +13,7 @@ export const REDACTED_KEY_PATTERNS = [
   "refresh_token",
   "id_token",
   "client_secret",
+  "token_encryption_key",
   "authorization",
   "password",
   "api_key",

@@ -28,7 +28,7 @@ export function buildPrivacyAudit(): Record<string, unknown> {
     cache_path: value("WITHINGS_CACHE_PATH") ?? join(homedir(), ".withings-mcp", "cache.sqlite"),
     token_path: value("WITHINGS_TOKEN_PATH") ?? join(homedir(), ".withings-mcp", "tokens.json"),
     stdout_safe: true,
-    secret_env_vars: ["WITHINGS_CLIENT_SECRET"],
+    secret_env_vars: ["WITHINGS_CLIENT_SECRET", "WITHINGS_TOKEN_ENCRYPTION_KEY"],
     required_env_present: Object.fromEntries(requiredEnv.map((name) => [name, Boolean(value(name as keyof typeof sources.values))])),
     redacted_key_patterns: REDACTED_KEY_PATTERNS,
     notes: [

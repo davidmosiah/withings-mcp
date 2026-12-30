@@ -1,4 +1,4 @@
-> Upgrading to 0.6.0: read the [migration guide](docs/migration-0.6.0.md) for local-only HTTP, disabled authenticated-response caching, and stricter input/profile limits.
+> **Upgrading to 0.7.0** — Review [pagination, request deadlines and optional token encryption](CHANGELOG.md#070---2026-12-30). If you run 0.5.x or earlier, follow the [coordinated upgrade guide](docs/migration-0.6.0.md) first.
 
 <!-- delx-wellness header v2 -->
 <h1 align="center">Withings MCP</h1>
@@ -9,7 +9,7 @@
 
 <h3 align="center">
   Give your AI agent your Withings body measures, sleep, activity and heart data &mdash; locally.<br>
-  Local-first MCP server &mdash; <strong>tokens never leave your machine</strong>.
+  Local-first MCP server &mdash; <strong>OAuth tokens are stored locally</strong>.
 </h3>
 
 <p align="center">
@@ -372,8 +372,10 @@ Keep the key in a secret manager outside the token volume. Files use the
 `ciphertext` with the 16-byte authentication tag appended; the format name is
 authenticated as additional data. Writes remain atomic and synchronized.
 Wrong/missing keys, modified ciphertext, and plaintext files when encryption is
-enabled fail explicitly. Enable encryption before connecting, or reauthorize an
-existing plaintext connection. Protect and back up the key; losing it requires
+enabled fail explicitly. Enable encryption before connecting. To switch an existing
+plaintext connection, stop all clients that use the file, provide the same key
+to every client, and run `npx -y withings-mcp-unofficial@0.7.0 auth` with that
+key before restarting. Protect and back up the key. Losing it requires
 reauthorization. The legacy plaintext format remains available when unset.
 An empty `WITHINGS_TOKEN_ENCRYPTION_KEY=""` is invalid and throws a configuration
 error; unset the variable to disable encryption for plaintext token files.

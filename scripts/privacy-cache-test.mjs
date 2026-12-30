@@ -47,6 +47,10 @@ assert.deepEqual(streams.heartrate.data, [120, 121]);
 
 assert.equal(redactSensitive({ access_token: 'abc', nested: { client_secret: 'def' } }).access_token, '[REDACTED]');
 assert.match(redactErrorMessage('Authorization: Bearer abc.def.ghi'), /REDACTED/);
+const syntheticKey = Buffer.alloc(32, 42).toString('base64url');
+assert.equal(redactSensitive({ WITHINGS_TOKEN_ENCRYPTION_KEY: syntheticKey }).WITHINGS_TOKEN_ENCRYPTION_KEY, '[REDACTED]');
+assert.equal(redactErrorMessage(`token_encryption_key=${syntheticKey}`), 'token_encryption_key=[REDACTED]');
+assert.ok(buildPrivacyAudit().secret_env_vars.includes('WITHINGS_TOKEN_ENCRYPTION_KEY'));
 assert.equal(buildPrivacyAudit().unofficial, true);
 assert.equal(buildPrivacyAudit().gps_redaction_default, true);
 
